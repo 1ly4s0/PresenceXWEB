@@ -45,6 +45,13 @@ test('Home opens the latest release and preserves older news links',()=>{
   assert.equal(home('.news-date').attr('datetime'),article.find('time').attr('datetime'));
   assert.equal(home('.news-row h3').text(),article.find('h2').text());
   assert.match(article.text(),/AniList/);
+  const download=load(readFileSync(join(site,'descargar.html'),'utf8'));
+  const app=JSON.parse(home('script[type="application/ld+json"]').text())['@graph'].find(item=>item['@type']==='SoftwareApplication');
+  assert.equal(app.softwareVersion,'2.0.3');
+  assert.ok(download('.page-hero-meta').text().includes(app.softwareVersion));
+  assert.ok(download('.requirement span').toArray().some(el=>download(el).text()===app.softwareVersion));
+  assert.equal(article.find('a').attr('href'),app.downloadUrl);
+  assert.doesNotMatch(article.text(),/cuando Google apruebe/);
   assert.equal(news('#v2-0-2').length,1);
   assert.match(news('#v2-0-1').text(),/Battly Mobile/);
 });
