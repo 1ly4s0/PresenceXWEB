@@ -34,3 +34,17 @@ test('Every published Discord invitation uses the official community link',()=>{
   }
   assert.ok(invitations>=Object.keys(pages).length);
 });
+
+test('Home opens the latest release and preserves older news links',()=>{
+  const site=build();
+  const home=load(readFileSync(join(site,'index.html'),'utf8'));
+  const news=load(readFileSync(join(site,'novedades.html'),'utf8'));
+  const article=news('.release').first();
+  assert.equal(article.attr('id'),'v2-0-3');
+  assert.equal(home('.news-row > a').attr('href'),'novedades.html#'+article.attr('id'));
+  assert.equal(home('.news-date').attr('datetime'),article.find('time').attr('datetime'));
+  assert.equal(home('.news-row h3').text(),article.find('h2').text());
+  assert.match(article.text(),/AniList/);
+  assert.equal(news('#v2-0-2').length,1);
+  assert.match(news('#v2-0-1').text(),/Battly Mobile/);
+});

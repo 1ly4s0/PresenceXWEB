@@ -8,7 +8,7 @@ export const pages = {
   'index.html': ['PresenceX: Rich Presence de Discord para Android', 'Personaliza tu actividad de Discord desde Android. Crea tu Rich Presence con imágenes y enlaces, comparte música o elige qué apps y juegos mostrar.'],
   'funciones.html': ['Funciones de PresenceX: juegos, música y Custom RPC', 'Conoce el RPC personalizado, los catálogos de juegos, Media RPC y Apps RPC de PresenceX. Imágenes, enlaces, vista previa y configuraciones guardadas.'],
   'descargar.html': ['Descargar PresenceX para Android | Google Play', 'Descarga PresenceX gratis en Google Play. Consulta los requisitos de Android, los permisos de Media RPC y Apps RPC y cómo empezar con Discord.'],
-  'novedades.html': ['Novedades de PresenceX 2.0 para Android', 'Consulta las novedades de PresenceX 2.0: RPC personalizado, música, apps, imágenes y cambios en la navegación y la configuración de permisos.'],
+  'novedades.html': ['PresenceX 2.0.3: AniList en Discord y otras novedades', 'Comparte en Discord el anime que sigues en AniList. Consulta los cambios de PresenceX 2.0.3 en el inicio de sesión, las imágenes y el RPC en Android.'],
   'ayuda.html': ['Ayuda de PresenceX: permisos, conexión y RPC', 'Resuelve problemas de imágenes, conexión y permisos en PresenceX. Ayuda para Media RPC, Apps RPC, batería y notificaciones en Android.'],
   'privacidad.html': ['Política de privacidad de PresenceX', 'Conoce los datos que utiliza PresenceX, cómo funcionan Discord, Cloudflare y Firebase, y las opciones para gestionar o solicitar la eliminación de tus datos.'],
   'terminos.html': ['Términos de uso de PresenceX', 'Condiciones de uso de PresenceX: cuenta de Discord, permisos de Android, contenido del usuario, disponibilidad del servicio y contacto con TECNO BROS.'],
@@ -39,10 +39,10 @@ function editContent($, filename) {
     $('.step').eq(2).find('p').text('Envía la actividad a Discord. Si usas una automatización, revisa también los permisos y las restricciones de batería del móvil.');
     $('.feature-card h3').filter((_, e) => $(e).text() === 'Imágenes que sí renderizan').text('Tus imágenes en Discord');
     $('.feature-card h3').filter((_, e) => $(e).text() === 'Perfil completo').text('Tu perfil de Discord');
-    $('.news-date').attr('datetime', '2026-11-09').text('9 NOV 2026');
-    $('.news-row h3').text('Battly Mobile y PresenceX: tu partida, en Discord');
-    $('.news-row p').text('La integración con Battly Mobile permite compartir tu partida de Minecraft. Repasamos cómo vincular las apps y las correcciones de la 2.0.1.');
-    $('.news-row > a').attr({href:'novedades.html#v2-0-1','aria-label':'Leer las novedades de PresenceX 2.0.1 y Battly Mobile'});
+    $('.news-date').attr('datetime', '2026-12-26').text('26 DIC 2026');
+    $('.news-row h3').text('Tu anime de AniList, en Discord');
+    $('.news-row p').text('Elige una serie o muestra la última que actualizaste. La 2.0.3 también corrige fallos de sesión y recupera cientos de carátulas de Nintendo.');
+    $('.news-row > a').attr({href:'novedades.html#v2-0-3','aria-label':'Leer las novedades de PresenceX 2.0.3 y AniList'});
     $('.demo-layout').after('<p class="demo-note">Ejemplos ilustrativos de una actividad. El aspecto final puede variar según el cliente de Discord.</p>');
   }
   if (filename === 'funciones.html') {
@@ -70,12 +70,32 @@ function editContent($, filename) {
   }
   if (filename === 'novedades.html') {
     $('.page-hero h1').text('Novedades de PresenceX.');
-    $('.page-hero .container > p:not(.eyebrow)').text('Las novedades y correcciones de la versión disponible en Google Play.');
+    $('.page-hero .container > p:not(.eyebrow)').text('Qué cambia en cada versión de la app para Android.');
     $('.release').slice(1).remove();
     $('.release time').attr('datetime', '2026-10-26').text('26 de octubre de 2026');
     $('.release h2').text('PresenceX 2.0, disponible en Google Play');
     $('.release > p').text('La nueva versión reúne RPC personalizado, juegos, Media RPC y Apps RPC en Crear. También añade una configuración guiada de permisos y herramientas para guardar y recuperar presencias.');
     $('.release-list').prepend(`<article class="release" id="v2-0-1"><div class="release-version"><span>2.0.1</span><time datetime="2026-11-09">9 de noviembre de 2026</time></div><h2>Battly Mobile y PresenceX: tu partida, en Discord</h2><p>Battly Mobile y PresenceX son dos proyectos de TECNO BROS Studios. Ahora puedes vincularlos para mostrar tu partida de Minecraft en tu perfil de Discord desde Android.</p><h3>Cómo vincularlos</h3><p>Abre los ajustes de Battly Mobile, vincula PresenceX y activa la integración en el apartado Battly de PresenceX. La actividad se actualiza mientras juegas, también en segundo plano. Al cerrar Minecraft, se recupera tu presencia anterior.</p><p>Los nombres del mundo y del servidor permanecen ocultos salvo que actives sus opciones. Puedes desactivar la integración o desvincular las apps cuando quieras.</p><p><a href="https://battlylauncher.com/">Conocer Battly</a></p><h3>Correcciones de la 2.0.1</h3><ul><li>Una interrupción temporal de conexión ya no hace fallar inmediatamente la petición al aplicar un juego.</li><li>Los mensajes distinguen entre sesión caducada, tiempo de espera agotado y otros errores.</li><li>Corregido un cierre al volver a PresenceX mientras arrancaba una tarea en segundo plano.</li><li>El cierre del WebSocket se realiza fuera del bloqueo de sesión para evitar que detener el RPC congele la app.</li></ul><p>Esta actualización reúne además las mejoras recientes de Media RPC y el progreso de reproducción, las insignias oficiales de Discord y el espaciado de la biografía.</p><p>La disponibilidad de la actualización depende del proceso de revisión y distribución de Google Play.</p></article>`);
+    $('.release-list').prepend(`
+      <article class="release" id="v2-0-3">
+        <div class="release-version"><span>2.0.3</span><time datetime="2026-12-26">26 de diciembre de 2026</time></div>
+        <h2>Tu anime de AniList, en Discord</h2>
+        <p>En <strong>Crear → AniList</strong>, escribe tu nombre de usuario público y carga tu lista «Viendo». Elige una serie o deja que PresenceX muestre la última que actualizaste. No hace falta la contraseña de AniList.</p>
+        <p>PresenceX consulta la lista cada minuto. Si has visto el episodio 8 pero en AniList aún figura el 7, Discord mostrará el 7 hasta que actualices la lista. No se detecta la reproducción del vídeo.</p>
+        <h3>Sesión, imágenes y actividad</h3>
+        <ul>
+          <li>Si abres PresenceX sin conexión, un fallo al cargar el perfil ya no borra tu sesión guardada.</li>
+          <li>Las imágenes de la galería se guardan fuera de la caché. Si Android ya borró alguna, vuelve a elegirla y guarda la configuración.</li>
+          <li>Vuelven las carátulas de más de 400 juegos de Nintendo. En Xbox, la app prueba una segunda imagen si falla la primera y hay otra disponible.</li>
+          <li>Media RPC y Apps RPC ya no interrumpen la aplicación de una configuración guardada.</li>
+        </ul>
+        <p>La 2.0.3 llegará a <a href="https://play.google.com/store/apps/details?id=com.tecnobros.tecnorpc">Google Play</a> cuando Google apruebe la actualización.</p>
+      </article>
+      <article class="release" id="v2-0-2">
+        <div class="release-version"><span>2.0.2</span><time datetime="2026-11-20">20 de noviembre de 2026</time></div>
+        <h2>Volver a PresenceX sin el destello blanco</h2>
+        <p>Añadimos transiciones al cambiar de apartado y al volver atrás en Android. También corregimos un fallo que pedía iniciar sesión de nuevo si se dañaba la copia local del perfil.</p>
+      </article>`);
   }
   if (filename === 'ayuda.html') $('.page-hero h1').text('Ayuda con PresenceX.');
   if (filename === 'creditos.html') {
