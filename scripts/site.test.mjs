@@ -35,23 +35,32 @@ test('Every published Discord invitation uses the official community link',()=>{
   assert.ok(invitations>=Object.keys(pages).length);
 });
 
-test('Home opens the latest release and preserves older news links',()=>{
+test('Home opens the 2.0.4 preview and keeps the published version on Google Play',()=>{
   const site=build();
   const home=load(readFileSync(join(site,'index.html'),'utf8'));
   const news=load(readFileSync(join(site,'novedades.html'),'utf8'));
   const article=news('.release').first();
-  assert.equal(article.attr('id'),'v2-0-3');
+  assert.equal(article.attr('id'),'v2-0-4');
+  assert.equal(article.find('h2').text(),'✨ Novedades de PresenceX 2.0.4');
+  assert.match(article.find('.release-version').text(),/Próxima versión/);
+  assert.equal(article.find('time').attr('datetime'),'2026-12-29');
+  assert.equal(article.find('li').length,22);
+  assert.equal(article.find('a').length,0);
+  assert.match(news('title').text(),/2\.0\.4/);
   assert.equal(home('.news-row > a').attr('href'),'novedades.html#'+article.attr('id'));
   assert.equal(home('.news-date').attr('datetime'),article.find('time').attr('datetime'));
   assert.equal(home('.news-row h3').text(),article.find('h2').text());
-  assert.match(article.text(),/AniList/);
+  assert.match(home('.news-row p').text(),/próxima versión/);
+  assert.match(article.text(),/Estudio, Partida, Música y Descanso/);
+  assert.match(article.text(),/Battly y AniList/);
   const download=load(readFileSync(join(site,'descargar.html'),'utf8'));
   const app=JSON.parse(home('script[type="application/ld+json"]').text())['@graph'].find(item=>item['@type']==='SoftwareApplication');
   assert.equal(app.softwareVersion,'2.0.3');
   assert.ok(download('.page-hero-meta').text().includes(app.softwareVersion));
   assert.ok(download('.requirement span').toArray().some(el=>download(el).text()===app.softwareVersion));
-  assert.equal(article.find('a').attr('href'),app.downloadUrl);
-  assert.doesNotMatch(article.text(),/cuando Google apruebe/);
+  assert.equal(news('#v2-0-3').length,1);
+  assert.equal(news('#v2-0-3 a').attr('href'),app.downloadUrl);
+  assert.match(news('#v2-0-3').text(),/AniList/);
   assert.equal(news('#v2-0-2').length,1);
   assert.match(news('#v2-0-1').text(),/Battly Mobile/);
 });

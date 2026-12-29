@@ -4,12 +4,16 @@ import { load } from 'cheerio';
 
 export const origin = 'https://presencex.tecnobros.es';
 const currentVersion = '2.0.3';
+const newsVersion = '2.0.4';
+const releaseId = 'v' + newsVersion.replaceAll('.', '-');
+const releaseTitle = `✨ Novedades de PresenceX ${newsVersion}`;
+const releaseDate = '2026-12-29';
 export const root = resolve(import.meta.dirname, '..');
 export const pages = {
   'index.html': ['PresenceX: Rich Presence de Discord para Android', 'Personaliza tu actividad de Discord desde Android. Crea tu Rich Presence con imágenes y enlaces, comparte música o elige qué apps y juegos mostrar.'],
   'funciones.html': ['Funciones de PresenceX: juegos, música y Custom RPC', 'Conoce el RPC personalizado, los catálogos de juegos, Media RPC y Apps RPC de PresenceX. Imágenes, enlaces, vista previa y configuraciones guardadas.'],
   'descargar.html': ['Descargar PresenceX para Android | Google Play', 'Descarga PresenceX gratis en Google Play. Consulta los requisitos de Android, los permisos de Media RPC y Apps RPC y cómo empezar con Discord.'],
-  'novedades.html': ['PresenceX 2.0.3: AniList en Discord y otras novedades', 'Comparte en Discord el anime que sigues en AniList. Consulta los cambios de PresenceX 2.0.3 en el inicio de sesión, las imágenes y el RPC en Android.'],
+  'novedades.html': [`Novedades de PresenceX ${newsVersion} | Android`, `Conoce las cuatro plantillas de PresenceX ${newsVersion}, los juegos favoritos y los nuevos controles de Media RPC. Consulta los cambios de cada versión.`],
   'ayuda.html': ['Ayuda de PresenceX: permisos, conexión y RPC', 'Resuelve problemas de imágenes, conexión y permisos en PresenceX. Ayuda para Media RPC, Apps RPC, batería y notificaciones en Android.'],
   'privacidad.html': ['Política de privacidad de PresenceX', 'Conoce los datos que utiliza PresenceX, cómo funcionan Discord, Cloudflare y Firebase, y las opciones para gestionar o solicitar la eliminación de tus datos.'],
   'terminos.html': ['Términos de uso de PresenceX', 'Condiciones de uso de PresenceX: cuenta de Discord, permisos de Android, contenido del usuario, disponibilidad del servicio y contacto con TECNO BROS.'],
@@ -40,10 +44,10 @@ function editContent($, filename) {
     $('.step').eq(2).find('p').text('Envía la actividad a Discord. Si usas una automatización, revisa también los permisos y las restricciones de batería del móvil.');
     $('.feature-card h3').filter((_, e) => $(e).text() === 'Imágenes que sí renderizan').text('Tus imágenes en Discord');
     $('.feature-card h3').filter((_, e) => $(e).text() === 'Perfil completo').text('Tu perfil de Discord');
-    $('.news-date').attr('datetime', '2026-12-26').text('26 DIC 2026');
-    $('.news-row h3').text('Ya disponible PresenceX 2.0.3');
-    $('.news-row p').text('Comparte en Discord el anime que sigues en AniList y cuántos episodios llevas. También hemos corregido cierres de sesión al abrir la app sin conexión.');
-    $('.news-row > a').attr({href:'novedades.html#v2-0-3','aria-label':'Leer las novedades de PresenceX 2.0.3 y AniList'});
+    $('.news-date').attr('datetime', releaseDate).text('29 DIC 2026');
+    $('.news-row h3').text(releaseTitle);
+    $('.news-row p').text('En la próxima versión podrás crear presencias a partir de cuatro plantillas y guardar tus juegos favoritos. En Media RPC podrás elegir los reproductores y ocultar los detalles de lo que escuchas.');
+    $('.news-row > a').attr({href:`novedades.html#${releaseId}`,'aria-label':`Leer las novedades de PresenceX ${newsVersion}`});
     $('.demo-layout').after('<p class="demo-note">Ejemplos ilustrativos de una actividad. El aspecto final puede variar según el cliente de Discord.</p>');
   }
   if (filename === 'funciones.html') {
@@ -81,6 +85,34 @@ function editContent($, filename) {
     $('.release > p').text('La nueva versión reúne RPC personalizado, juegos, Media RPC y Apps RPC en Crear. También añade una configuración guiada de permisos y herramientas para guardar y recuperar presencias.');
     $('.release-list').prepend(`<article class="release" id="v2-0-1"><div class="release-version"><span>2.0.1</span><time datetime="2026-11-09">9 de noviembre de 2026</time></div><h2>Battly Mobile y PresenceX: tu partida, en Discord</h2><p>Battly Mobile y PresenceX son dos proyectos de TECNO BROS Studios. Ahora puedes vincularlos para mostrar tu partida de Minecraft en tu perfil de Discord desde Android.</p><h3>Cómo vincularlos</h3><p>Abre los ajustes de Battly Mobile, vincula PresenceX y activa la integración en el apartado Battly de PresenceX. La actividad se actualiza mientras juegas, también en segundo plano. Al cerrar Minecraft, se recupera tu presencia anterior.</p><p>Los nombres del mundo y del servidor permanecen ocultos salvo que actives sus opciones. Puedes desactivar la integración o desvincular las apps cuando quieras.</p><p><a href="https://battlylauncher.com/">Conocer Battly</a></p><h3>Correcciones de la 2.0.1</h3><ul><li>Una interrupción temporal de conexión ya no hace fallar inmediatamente la petición al aplicar un juego.</li><li>Los mensajes distinguen entre sesión caducada, tiempo de espera agotado y otros errores.</li><li>Corregido un cierre al volver a PresenceX mientras arrancaba una tarea en segundo plano.</li><li>El cierre del WebSocket se realiza fuera del bloqueo de sesión para evitar que detener el RPC congele la app.</li></ul><p>Esta actualización reúne además las mejoras recientes de Media RPC y el progreso de reproducción, las insignias oficiales de Discord y el espaciado de la biografía.</p></article>`);
     $('.release-list').prepend(`
+      <article class="release" id="${releaseId}">
+        <div class="release-version"><span>${newsVersion}</span><span>Próxima versión</span><time datetime="${releaseDate}">29 de diciembre de 2026</time></div>
+        <h2>${releaseTitle}</h2>
+        <ul>
+          <li>Mejorado el inicio de sesión con Discord y la gestión de errores.</li>
+          <li>Arreglados problemas al aplicar algunos tipos de presencias.</li>
+          <li>Rediseñadas las pantallas de inicio, creación de presencias e historial.</li>
+          <li>Añadidas nuevas animaciones y transiciones por toda la aplicación.</li>
+          <li>Añadidas cuatro plantillas personalizables de Estudio, Partida, Música y Descanso.</li>
+          <li>Añadido un sistema de juegos favoritos.</li>
+          <li>Mejorado el buscador de juegos y aplicaciones.</li>
+          <li>Añadidas vistas previas en tiempo real con temporizadores y barras de progreso.</li>
+          <li>Añadida la posibilidad de elegir qué reproductores utilizar en Media RPC.</li>
+          <li>Añadida la opción de ocultar los detalles de la reproducción multimedia.</li>
+          <li>Añadido un botón para detener PresenceX desde los ajustes rápidos de Android.</li>
+          <li>Añadida una guía interactiva y animada de configuración de permisos.</li>
+          <li>Añadidos filtros de búsqueda y fechas al historial.</li>
+          <li>Añadida la posibilidad de duplicar presets y recuperar presencias antiguas.</li>
+          <li>Separados los favoritos, presets, historial y configuraciones por cuenta de Discord.</li>
+          <li>Mejorada la integración con Battly y AniList.</li>
+          <li>Corregidos problemas que provocaban la pérdida de presets e imágenes.</li>
+          <li>Corregidos problemas con el modo Invisible y los estados manuales.</li>
+          <li>Mejorada la compatibilidad con pantallas pequeñas y tamaños de letra grandes.</li>
+          <li>Mejorada la accesibilidad y el soporte para animaciones reducidas.</li>
+          <li>Mejoradas las traducciones en los diez idiomas disponibles.</li>
+          <li>Diversas correcciones de errores y mejoras de estabilidad en segundo plano.</li>
+        </ul>
+      </article>
       <article class="release" id="v2-0-3">
         <div class="release-version"><span>2.0.3</span><time datetime="2026-12-26">26 de diciembre de 2026</time></div>
         <h2>Ya disponible PresenceX 2.0.3</h2>
